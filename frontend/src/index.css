@@ -7,12 +7,13 @@ body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background: #FAFAFA;
   color: #0F172A;
-  overflow: hidden;
+  overflow: auto;
 }
 
 #root {
   width: 100vw;
-  height: 100vh;
+  min-height: 100vh;
+  height: auto;
 }
 
 /* Frosted glass HUD */
