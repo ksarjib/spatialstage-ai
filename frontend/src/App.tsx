@@ -188,16 +188,16 @@ export default function App() {
   }
 
   return (
-    <div className="flex flex-col h-screen bg-[#FAFAFA] text-[#0F172A]">
-      <header className="h-[52px] bg-white border-b border-[#E2E8F0] flex items-center px-3 gap-3 shrink-0 z-20">
-        <div className="flex items-center gap-2 min-w-[180px]">
+    <div className="flex flex-col min-h-screen bg-[#FAFAFA] text-[#0F172A]">
+      <header className="h-[52px] bg-white border-b border-[#E2E8F0] flex items-center px-3 gap-2 shrink-0 z-20">
+        <div className="flex items-center gap-2">
           <div className="w-7 h-7 bg-[#0F172A] rounded-md flex items-center justify-center">
             <span className="text-white text-xs font-bold">SS</span>
           </div>
-          <span className="font-semibold text-sm tracking-tight">SpatialStage AI</span>
+          <span className="font-semibold text-sm tracking-tight hidden sm:inline">SpatialStage AI</span>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 ml-auto sm:ml-0">
           <input
             ref={fileInputRef}
             type="file"
@@ -210,21 +210,21 @@ export default function App() {
           />
           <button
             onClick={() => fileInputRef.current?.click()}
-            className="flex items-center gap-1.5 text-xs px-3 py-1.5 border border-[#E2E8F0] rounded-md hover:bg-[#FAFAFA]"
+            className="flex items-center gap-1 text-xs px-2.5 py-1.5 border border-[#E2E8F0] rounded-md hover:bg-[#FAFAFA]"
           >
-            <Upload size={14} /> Upload 2D Photo
+            <Upload size={14} /> <span className="hidden sm:inline">Upload</span>
           </button>
           <button
             onClick={loadSample}
-            className="flex items-center gap-1.5 text-xs px-3 py-1.5 border border-[#E2E8F0] rounded-md hover:bg-[#FAFAFA]"
+            className="flex items-center gap-1 text-xs px-2.5 py-1.5 border border-[#E2E8F0] rounded-md hover:bg-[#FAFAFA]"
           >
-            <ImageIcon size={14} /> Sample 2D Room
+            <ImageIcon size={14} /> <span className="hidden sm:inline">Sample</span>
           </button>
         </div>
 
         <div className="flex-1" />
 
-        <div className="flex items-center gap-1">
+        <div className="hidden lg:flex items-center gap-1">
           <button
             onClick={() => setLeftCollapsed(!leftCollapsed)}
             className="p-1.5 hover:bg-[#F1F5F9] rounded-md"
@@ -243,13 +243,13 @@ export default function App() {
 
         <button
           onClick={() => setShowExport(true)}
-          className="flex items-center gap-1.5 bg-[#0F172A] text-white text-xs px-4 py-1.5 rounded-md hover:bg-[#1E293B] font-medium"
+          className="flex items-center gap-1.5 bg-[#0F172A] text-white text-xs px-3 py-1.5 rounded-md hover:bg-[#1E293B] font-medium"
         >
-          <Download size={14} /> Export 4K
+          <Download size={14} /> <span className="hidden sm:inline">Export 4K</span>
         </button>
       </header>
 
-      <div className="flex flex-1 overflow-hidden">
+      <div className="flex flex-col lg:flex-row flex-1 overflow-y-auto lg:overflow-hidden">
         <StudioSidebar
           collapsed={leftCollapsed}
           onGenerate={handleGenerate}
@@ -258,7 +258,7 @@ export default function App() {
         />
 
         <div
-          className="flex-1 relative"
+          className="flex-1 relative min-h-[55vh] lg:min-h-0"
           onDragOver={(e) => e.preventDefault()}
           onDrop={onDrop}
         >
@@ -278,26 +278,25 @@ export default function App() {
           <div className="absolute top-3 left-3 flex flex-col gap-2 z-10">
             <div className="hud-pill px-3 py-1.5 rounded-full text-xs flex items-center gap-2">
               <span className={walkwayClear ? 'text-emerald-400' : 'text-amber-400'}>●</span>
-              Walkway {walkwayClear ? 'Clear (≥0.9m)' : 'Check clearance'}
+              Walkway {walkwayClear ? 'Clear (≥0.9m)' : 'Check'}
             </div>
             <button
               onClick={() => setGridSnap(!gridSnap)}
               className={`hud-pill px-3 py-1.5 rounded-full text-xs ${gridSnap ? 'ring-1 ring-[#38BDF8]' : ''}`}
             >
-              Grid Snap 0.25m {gridSnap ? 'ON' : 'OFF'}
+              Snap 0.25m {gridSnap ? 'ON' : 'OFF'}
             </button>
           </div>
 
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
-            <button className="hud-pill px-3 py-1.5 rounded-full text-xs">Corner View</button>
-            <button className="hud-pill px-3 py-1.5 rounded-full text-xs">Eye-Level</button>
-            <button className="hud-pill px-3 py-1.5 rounded-full text-xs">Floor Plan</button>
-            <button onClick={resetScene} className="hud-pill px-3 py-1.5 rounded-full text-xs">Reset Scene</button>
+          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-10 flex-wrap justify-center max-w-[95%]">
+            <button className="hud-pill px-2.5 py-1 rounded-full text-[11px]">Corner</button>
+            <button className="hud-pill px-2.5 py-1 rounded-full text-[11px]">Eye-Level</button>
+            <button onClick={resetScene} className="hud-pill px-2.5 py-1 rounded-full text-[11px]">Reset</button>
             <button
               onClick={() => setShowDepthMap(!showDepthMap)}
-              className={`hud-pill px-3 py-1.5 rounded-full text-xs ${showDepthMap ? 'ring-1 ring-[#38BDF8]' : ''}`}
+              className={`hud-pill px-2.5 py-1 rounded-full text-[11px] ${showDepthMap ? 'ring-1 ring-[#38BDF8]' : ''}`}
             >
-              Depth Map AI
+              Depth
             </button>
           </div>
         </div>
