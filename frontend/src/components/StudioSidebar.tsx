@@ -33,7 +33,7 @@ export default function StudioSidebar({ collapsed, onGenerate, onAddItem, isGene
   if (collapsed) return null
 
   return (
-    <aside className="w-[240px] bg-white border-r border-[#E2E8F0] flex flex-col h-full overflow-hidden">
+    <aside className="w-full lg:w-[240px] bg-white border-b lg:border-b-0 lg:border-r border-[#E2E8F0] flex flex-col shrink-0 lg:h-full overflow-hidden">
       <div className="p-4 border-b border-[#E2E8F0]">
         <h2 className="text-sm font-semibold text-[#0F172A] flex items-center gap-2">
           <Sparkles size={16} className="text-[#38BDF8]" />
@@ -42,7 +42,6 @@ export default function StudioSidebar({ collapsed, onGenerate, onAddItem, isGene
       </div>
 
       <div className="flex-1 overflow-y-auto p-4 space-y-5">
-        {/* Prompt */}
         <div>
           <label className="text-xs font-medium text-[#0F172A] block mb-2">Natural Language Prompt</label>
           <textarea
@@ -60,10 +59,9 @@ export default function StudioSidebar({ collapsed, onGenerate, onAddItem, isGene
           </button>
         </div>
 
-        {/* Style Presets */}
         <div>
           <label className="text-xs font-medium text-[#0F172A] block mb-2">Style Presets</label>
-          <div className="grid grid-cols-1 gap-1.5">
+          <div className="grid grid-cols-2 gap-1.5 lg:grid-cols-1">
             {STYLE_PRESETS.map((style) => (
               <button
                 key={style}
@@ -79,15 +77,14 @@ export default function StudioSidebar({ collapsed, onGenerate, onAddItem, isGene
           </div>
         </div>
 
-        {/* Furniture Catalog */}
         <div>
           <label className="text-xs font-medium text-[#0F172A] block mb-2">Furniture Catalog</label>
-          <div className="space-y-1">
+          <div className="grid grid-cols-2 gap-2 lg:grid-cols-1 lg:gap-1">
             {FURNITURE_CATALOG.map((item) => (
               <button
                 key={item.sku}
                 onClick={() => onAddItem(item.sku)}
-                className="w-full flex items-center gap-2 text-left text-xs px-2 py-2 hover:bg-[#FAFAFA] rounded-md transition-colors group"
+                className="flex flex-col lg:flex-row items-start lg:items-center gap-1 lg:gap-2 text-left text-xs p-2 hover:bg-[#FAFAFA] border border-[#E2E8F0] rounded-md transition-colors group"
               >
                 <span className="text-[#64748B] group-hover:text-[#0F172A]">{ICONS[item.sku]}</span>
                 <div className="flex-1 min-w-0">
